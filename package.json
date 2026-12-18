@@ -1,0 +1,59 @@
+{
+  "name": "rashit-search",
+  "version": "2.1.0",
+  "private": true,
+  "description": "RASHIT SEARCH — научно-правовая платформа Казахстана и России",
+  "scripts": {
+    "web": "npx serve .",
+    "cap:sync": "npx cap sync",
+    "android:add": "npx cap add android",
+    "android:open": "npx cap open android",
+    "ios:add": "npx cap add ios",
+    "ios:open": "npx cap open ios",
+    "desktop": "electron .",
+    "desktop:dist": "electron-builder"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/ios": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "electron": "^36.4.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.rashit.search",
+    "productName": "RASHIT SEARCH",
+    "directories": {
+      "output": "release-desktop"
+    },
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "sw.js",
+      "icon.svg",
+      "electron-main.cjs"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  },
+  "main": "electron-main.cjs"
+}
